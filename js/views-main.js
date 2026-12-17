@@ -7,6 +7,7 @@ import {
   teamBadge, teamChip, toast, openSheet, siteLink, imgUrl,
 } from './ui.js';
 import { canPrompt, promptInstall, isStandalone, isIos, onInstallChange } from './install.js';
+import { isNative, tellNative } from './native.js';
 
 // ---------- Shared pieces ----------
 const perks = () => html`<ul class="perks" aria-label="Why shop with Sports Mania">${CONFIG.perks.map((p) => html`<li>${icon(p.icon)}<div><strong>${p.title}</strong><span>${p.text}</span></div></li>`)}</ul>`;
@@ -246,7 +247,7 @@ export async function account(ctx) {
     ${icon(iconName, 'row-icon')}<span class="row-text"><strong>${title}</strong>${text ? html`<small>${text}</small>` : ''}</span>${icon(external ? 'external' : 'chevron', 'row-end')}</a></li>`;
 
   const installBlock = () => {
-    if (isStandalone()) return '';
+    if (isNative || isStandalone()) return '';
     if (canPrompt()) return html`<section class="install-card"><div><h2>Get the app</h2><p>Add Sports Mania to your home screen for one-tap shopping.</p></div><button class="btn btn-light" type="button" data-install>${icon('download')}<span>Install</span></button></section>`;
     if (isIos()) return html`<section class="install-card"><div><h2>Add to Home Screen</h2><p>In Safari, tap ${icon('share', 'inline-icon')} <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p></div></section>`;
     return html`<section class="install-card"><div><h2>Get the app</h2><p>Open your browser menu, then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p></div></section>`;
@@ -264,6 +265,7 @@ export async function account(ctx) {
       <section class="section"><div class="section-head"><h2>Your stuff</h2></div><ul class="rows">
         ${row({ iconName: 'star', title: 'My teams', text: n ? `${n} ${n === 1 ? 'team' : 'teams'} pinned` : 'Pick the teams you follow', href: '#/teams' })}
         ${row({ iconName: 'heart', title: 'Favorites', text: `${favList().length} saved`, href: '#/favorites' })}
+        ${isNative ? html`<li><button class="row" type="button" data-native="alerts">${icon('bell', 'row-icon')}<span class="row-text"><strong>Alerts</strong><small>Drops, deals, and a heads-up near the store or a pop-up</small></span>${icon('chevron', 'row-end')}</button></li>` : ''}
       </ul></section>
       ${storeCard()}
       <section class="section"><div class="section-head"><h2>Help</h2></div><ul class="rows">
@@ -280,6 +282,9 @@ export async function account(ctx) {
   ctx.ready();
   ctx.onLeave(onInstallChange(() => { if (ctx.alive()) paint(); }));
   ctx.el.addEventListener('click', async (e) => {
+    // In the iPhone app, the Alerts row opens the app's own notification settings screen.
+    const native = e.target.closest('[data-native]');
+    if (native) { tellNative(native.dataset.native); return; }
     if (!e.target.closest('[data-install]')) return;
     const accepted = await promptInstall();
     if (accepted) toast('Sports Mania is installed.');

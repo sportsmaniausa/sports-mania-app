@@ -382,6 +382,7 @@ dialog.sheet::backdrop { background: rgba(8, 10, 12, .55); }
 .rows { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .rows li + li { border-top: 1px solid var(--line); }
 .row { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 14px; }
+button.row { width: 100%; text-align: left; }
 .row:hover { background: var(--surface-2); }
 .row:focus-visible { outline-offset: -3px; }
 .row-icon { color: var(--brand); }

@@ -1,0 +1,16 @@
+{
+  "places": [
+    {
+      "id": "store",
+      "name": "Sports Mania store",
+      "detail": "1246 3rd St S, Jacksonville Beach",
+      "latitude": 30.276556,
+      "longitude": -81.389472,
+      "radius": 250,
+      "title": "You're near Sports Mania",
+      "body": "Stop in and see what's new. We're at 1246 3rd St S.",
+      "url": "https://app.sportsmaniausa.com/#/",
+      "repeatDays": 14
+    }
+  ]
+}
