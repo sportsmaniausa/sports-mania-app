@@ -1,0 +1,24 @@
+{
+  "name": "Sports Mania",
+  "short_name": "Sports Mania",
+  "description": "Shop officially licensed Jaguars, Gators, Seminoles, Bulldogs, and more fan gear from Jacksonville's fan shop.",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1214",
+  "theme_color": "#0f1214",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["shopping", "sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Search", "url": "./#/search", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Bag", "url": "./#/bag", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Sale", "url": "./#/c/on-sale", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

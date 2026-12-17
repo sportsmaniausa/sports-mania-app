@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sports Mania</title>
+  <meta name="description" content="Shop officially licensed Jaguars, Gators, Seminoles, Bulldogs, and more fan gear from Sports Mania, Jacksonville's fan shop since 1987.">
+  <!-- The app mirrors products that already rank on sportsmaniausa.com, so search engines skip it. -->
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com https://sportsmaniausa.com; connect-src 'self' https://sportsmaniausa.com https://cdn.shopify.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="theme-color" content="#0f1214">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sports Mania">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="appbar">
+    <div class="appbar-row">
+      <button class="icon-btn appbar-back" type="button" data-action="back" aria-label="Back" data-icon="back"></button>
+      <a class="brand" href="#/" aria-label="Sports Mania home">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span class="brand-word" aria-hidden="true">SPORTS<b>MANIA</b></span>
+      </a>
+      <p class="appbar-title" id="appbarTitle" aria-hidden="true"></p>
+      <nav class="topnav" aria-label="Main">
+        <a href="#/" data-tab="home">For you</a>
+        <a href="#/shop" data-tab="shop">Shop</a>
+        <a href="#/c/new-arrivals">New</a>
+        <a href="#/c/on-sale" class="is-sale">Sale</a>
+      </nav>
+      <form class="searchbar" id="searchForm" role="search" action="#/search">
+        <label class="sr-only" for="q">Search Sports Mania</label>
+        <span class="searchbar-icon" data-icon="search"></span>
+        <input id="q" name="q" type="search" placeholder="Search teams, hats, jerseys" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button class="searchbar-clear" id="searchClear" type="button" aria-label="Clear search" data-icon="close" hidden></button>
+      </form>
+      <div class="appbar-actions">
+        <a class="icon-btn appbar-search" href="#/search" aria-label="Search" data-icon="search"></a>
+        <a class="icon-btn desk-only" href="#/favorites" data-tab="favorites" aria-label="Favorites" data-icon="heart"></a>
+        <a class="icon-btn desk-only" href="#/account" data-tab="account" aria-label="Account" data-icon="user"></a>
+        <a class="icon-btn bag-link" href="#/bag" data-bag-link aria-label="Bag"><span data-icon="bag"></span><span class="count" data-cart-count hidden></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Primary">
+    <a href="#/" data-tab="home"><span data-icon="home"></span><span>For you</span></a>
+    <a href="#/shop" data-tab="shop"><span data-icon="grid"></span><span>Shop</span></a>
+    <a href="#/favorites" data-tab="favorites"><span data-icon="heart"></span><span>Favorites</span></a>
+    <a href="#/bag" data-tab="bag" data-bag-link><span class="tab-icon"><span data-icon="bag"></span><span class="count" data-cart-count hidden></span></span><span>Bag</span></a>
+    <a href="#/account" data-tab="account"><span data-icon="user"></span><span>Account</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">The Sports Mania app needs JavaScript. Shop at <a href="https://sportsmaniausa.com">sportsmaniausa.com</a>.</p></noscript>
+</body>
+</html>
