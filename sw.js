@@ -1,6 +1,6 @@
 // Service worker: makes the app installable, fast on repeat visits, and able to open offline.
 // Bump VERSION on every deploy so phones pick up the new files.
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const SHELL = `sm-shell-${VERSION}`;
 const IMAGES = 'sm-images-v1';
 const IMAGE_LIMIT = 220;
