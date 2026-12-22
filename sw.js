@@ -1,6 +1,6 @@
 // Service worker: makes the app installable, fast on repeat visits, and able to open offline.
 // Bump VERSION on every deploy so phones pick up the new files.
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const SHELL = `sm-shell-${VERSION}`;
 const IMAGES = 'sm-images-v1';
 const IMAGE_LIMIT = 220;
@@ -82,6 +82,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return; // catalog and cart calls always go straight to Shopify
   const url = new URL(request.url);
+  if (url.pathname.includes('/tv/') || url.pathname.endsWith('/tv')) return; // the in-store TV page is separate from the app
   if (url.origin === self.location.origin) {
     event.respondWith(request.mode === 'navigate' ? pageRequest(request) : staleWhileRevalidate(request));
   } else if (url.hostname === 'cdn.shopify.com' && request.destination === 'image') {

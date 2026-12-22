@@ -2,7 +2,7 @@
 // Change a value here, bump VERSION in sw.js, and redeploy.
 
 export const CONFIG = {
-  appVersion: '1.1.1',
+  appVersion: '1.1.2',
   shopDomain: 'sportsmaniausa.com',
   siteUrl: 'https://sportsmaniausa.com',
   apiVersion: '2026-10',
