@@ -41,9 +41,10 @@ h1, h2, .big, .price, .when { font-family:'Bebas Neue', Impact, sans-serif; font
 .board h1 { font-size:128px; }
 .board section { margin-top:22px; }
 .board .when { font-size:62px; padding:12px 24px 5px; }
-.board ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; column-gap:80px; margin-top:8px; }
+.board ul { list-style:none; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-auto-flow:column; column-gap:80px; margin-top:8px; }
 .board li { display:flex; align-items:baseline; gap:16px; font-size:41px; font-weight:600; line-height:1; padding:14px 0 11px; border-bottom:2px solid #33404b; white-space:nowrap; }
 .board li i { font-style:normal; font-weight:400; font-size:33px; color:#b9c6cc; flex:1; overflow:hidden; text-overflow:ellipsis; padding-bottom:10px; margin-bottom:-10px; }
+.board li span { min-width:0; overflow:hidden; text-overflow:ellipsis; padding-bottom:10px; margin-bottom:-10px; }
 .board li b { color:var(--gold); font-weight:700; }
 
 /* One product */

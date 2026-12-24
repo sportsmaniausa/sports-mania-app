@@ -23,6 +23,7 @@ window.TV = {
     'nfl-jacksonville-jaguars-47-brand-2026-afc-south-division-champions-black-clean-up-adjustable-hat': ['Champions Clean Up Hat', "'47, black"],
     'nfl-jacksonville-jaguars-47-brand-2026-afc-south-division-champions-black-tavern-cuffed-pom-knit-hat': ['Champions Pom Knit', "'47, black"],
     'nfl-jacksonville-jaguars-47-brand-2026-playoffs-team-id-black-clean-up-adjustable-hat': ['Playoffs Clean Up Hat', "'47, black"],
+    'nfl-jacksonville-jaguars-47-brand-dune-twelve-six-afc-south-division-franklin-tee-men': ['AFC South Franklin Tee', "'47, dune"],
     'jacksonville-jaguars-fanatics-mens-2026-nfl-playoffs-charcoal-heather-pullover-hoodie': ['Playoffs Hoodie', 'Fanatics, charcoal'],
     'jacksonville-jaguars-fanatics-mens-2026-nfl-playoffs-charcoal-heather-t-shirt': ['Playoffs Tee', 'Fanatics, charcoal'],
     'jacksonville-jaguars-nike-mens-2026-nfl-playoffs-black-t-shirt': ["Men's Playoffs Tee", 'Nike, black'],

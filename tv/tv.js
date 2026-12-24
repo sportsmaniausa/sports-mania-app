@@ -144,11 +144,12 @@
   const SLIDES = {
     hero() {
       const p = find('fanatics-mens-2026-afc-south'); if (!p) return null;
+      const sail = find('nike-mens-2026-afc-south')?.availableForSale;   // pictured only while it can be bought
       return slide('hero', `${spots}<div class="txt"><div class="eyebrow">Jacksonville Jaguars</div>
         <h1><span>AFC South</span><span class="gold">Champions</span></h1>${when(statusOf(p))}</div>
         <div class="scan">${qr(link('/collections/' + C.champs, 'hero'))}<span>Champs and playoff gear.<br>Scan to order yours now.</span></div>
-        <img src="img/fanatics_black_tee.png" style="height:750px;left:1030px;top:30px" alt="">
-        <img src="img/nike_sail_tee.png" style="height:700px;left:1400px;top:130px" alt="">
+        <img src="img/fanatics_black_tee.png" style="height:750px;left:${sail ? 1030 : 1180}px;top:30px" alt="">
+        ${sail ? '<img src="img/nike_sail_tee.png" style="height:700px;left:1400px;top:130px" alt="">' : ''}
         <img src="img/47_cleanup_champs.png" style="height:262px;left:1045px;top:706px" alt="">
         <img src="img/47_tavern_knit.png" style="height:330px;left:1345px;top:640px" alt="">
         <img src="img/47_playoffs_teamid.png" style="height:270px;left:1575px;top:700px" alt="">`);
@@ -158,9 +159,11 @@
       champs.filter((p) => p.availableForSale).forEach((p) => { const s = statusOf(p); if (!groups.has(s.label)) groups.set(s.label, { s, list: [] }); groups.get(s.label).list.push(p); });
       if (!groups.size) return null;
       const rank = { arriving: 0, now: 1, ask: 2, preorder: 3 };
+      // A row is 68px and a section adds 103px. The board shrinks to stay above the footer, however many sections there are.
+      const tall = [...groups.values()].reduce((h, { list }) => h + 103 + 68 * Math.ceil(list.length / 2), 0);
       const html = [...groups.values()].sort((a, b) => rank[a.s.key] - rank[b.s.key]).map(({ s, list }) =>
-        `<section>${when(s)}<ul style="grid-template-rows:repeat(${Math.ceil(list.length / 2)},auto)">${list.map((p) => { const [n, sub] = nameOf(p); return `<li>${esc(n)}<i>${esc(sub)}</i><b>${price(p)}</b></li>`; }).join('')}</ul></section>`).join('');
-      return slide('board', `<h1>Champs gear <span class="gold">arrival board</span></h1>${html}`);
+        `<section>${when(s)}<ul style="grid-template-rows:repeat(${Math.ceil(list.length / 2)},auto)">${list.map((p) => { const [n, sub] = nameOf(p); return `<li><span>${esc(n)}</span><i>${esc(sub)}</i><b>${price(p)}</b></li>`; }).join('')}</ul></section>`).join('');
+      return slide('board', `<h1>Champs gear <span class="gold">arrival board</span></h1><div style="zoom:${Math.min(1, 805 / tall).toFixed(3)}">${html}</div>`);
     },
     'tee:fanatics': () => { const p = find('fanatics-mens-2026-afc-south'); return p && spotlight(p, nameOf(p), 'Division champs', 'fanatics-tee', true); },
     'tee:nike': () => { const p = find('nike-mens-2026-afc-south'); return p && spotlight(p, nameOf(p), 'The locker room tee', 'nike-tee', false); },
