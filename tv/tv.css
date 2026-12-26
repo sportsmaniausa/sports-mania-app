@@ -94,6 +94,52 @@ h1, h2, .big, .price, .when { font-family:'Bebas Neue', Impact, sans-serif; font
 .order .cap { position:absolute; right:100px; top:752px; width:620px; text-align:center; font-size:64px; }
 .order .when { margin-top:44px; }
 
+/* Return policy */
+.fine { position:absolute; left:80px; right:80px; bottom:24px; font-size:33px; font-weight:500; line-height:1.16; }
+.returns { background:#fff; color:var(--black); }
+.returns header, .receipt header { display:flex; align-items:center; justify-content:space-between; background:var(--black); color:#fff; padding:0 80px; }
+.returns header { height:210px; }
+.returns header h1 { font-size:176px; padding-top:18px; }
+.returns header p { font-size:46px; font-weight:600; line-height:1.12; text-align:right; }
+.pair { display:grid; grid-template-columns:1fr 1fr; height:656px; }
+.pair > div { position:relative; display:grid; grid-template-columns:auto 1fr; align-items:center; align-content:center; column-gap:44px; padding:0 60px 0 80px; }
+.pair > div > * { position:relative; }
+.pair > div > .spots { position:absolute; }
+.pair .cash { background:var(--teal); color:#fff; }
+.pair .swap { background:var(--gold); }
+.pair b { font-family:'Bebas Neue', Impact, sans-serif; font-weight:400; font-size:480px; line-height:.8; padding-top:40px; }
+.pair h2 { font-size:128px; padding-top:24px; }
+.pair p { grid-column:1 / -1; font-size:48px; font-weight:500; line-height:1.14; margin-top:20px; }
+.pair strong { display:block; font-size:76px; font-weight:700; white-space:nowrap; }
+
+.cashback { background:linear-gradient(100deg, var(--teal), var(--deep)); }
+.cashback .txt { position:absolute; left:80px; top:64px; }
+.cashback .eyebrow { font-size:56px; letter-spacing:.08em; color:#fff; }
+.cashback h1 { font-size:204px; margin-top:20px; white-space:nowrap; }
+.cashback .count { position:absolute; right:80px; top:52px; width:560px; height:490px; background:var(--red); text-align:center; font-family:'Bebas Neue', Impact, sans-serif; }
+.cashback .count b { display:block; font-weight:400; font-size:400px; line-height:.8; padding-top:46px; }
+.cashback .count span { display:block; font-size:112px; line-height:1; margin-top:14px; }
+.cashback .count.today b { font-size:230px; line-height:1; padding-top:84px; }
+.cashback .count.today span { font-size:92px; margin-top:0; }
+.cashback ul { position:absolute; left:80px; right:80px; top:580px; list-style:none; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:16px; }
+.cashback li { height:276px; background:#fff; color:var(--black); text-align:center; padding-top:18px; }
+.cashback li i { display:block; font-style:normal; font-size:44px; font-weight:600; line-height:1; }
+.cashback li b { display:block; font-family:'Bebas Neue', Impact, sans-serif; font-weight:400; font-size:156px; line-height:.84; padding-top:18px; }
+.cashback li span { display:block; font-size:38px; font-weight:700; line-height:1; margin-top:6px; }
+.cashback li.gone { background:rgba(255,255,255,.2); color:#fff; }
+.cashback li.now { background:var(--gold); }
+.cashback li.last { background:var(--red); color:#fff; }
+
+.receipt { background:#fff; color:var(--black); }
+.receipt header { height:150px; background:var(--teal); }
+.receipt header h1 { font-size:128px; padding-top:14px; }
+.receipt table { width:1760px; margin:12px 80px 0; border-collapse:collapse; table-layout:fixed; }
+.receipt th { text-align:left; font-size:38px; font-weight:600; color:#4d5a61; padding:8px 24px 4px; }
+.receipt td { font-size:54px; font-weight:600; line-height:1; padding:12px 24px 13px; border-top:3px solid var(--mist); white-space:nowrap; }
+.receipt td b { color:var(--teal); font-weight:700; }
+.receipt .last td { background:var(--red); color:#fff; border-color:var(--red); }
+.receipt .last td b { color:#fff; }
+
 /* The website, scrolling */
 .scroll { background:var(--mist); color:var(--black); }
 .scroll header { display:flex; align-items:center; justify-content:space-between; height:150px; padding:0 70px; background:var(--teal); color:#fff; }

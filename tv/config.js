@@ -15,6 +15,16 @@ window.TV = {
     { until: '2026-12-24', text: 'Open today 9 to 6:30. Closed Christmas Day.' },
   ],
 
+  // Return policy slides. Days count from the date of purchase.
+  returns: {
+    cash: 7,
+    exchange: 30,
+    // Big shopping days that get their own countdown. Each one disappears after its last cash back day.
+    countdowns: [{ bought: '2026-12-24', title: 'Bought it Christmas Eve?' }],
+    closed: ['2026-12-25'],        // no receipts from these days
+    fine: 'With receipt, unworn, tags on. Clearance, gift cards, pet apparel, custom items, and playoff gear bought on or after January 4 are final sale. Online orders: see the policy at SportsManiaUSA.com.',
+  },
+
   // Short names that fit a TV. The key is the last part of the product's web address.
   names: {
     'jacksonville-jaguars-fanatics-mens-2026-afc-south-division-champions-black-t-shirt': ['AFC South Champions Tee', 'Fanatics, black'],
@@ -75,15 +85,15 @@ window.TV = {
 
   // The order of the show. "best" shows the next two best sellers.
   loop: [
-    'hero', 'board', 'scroll:new-arrivals',
+    'hero', 'board', 'cashback', 'scroll:new-arrivals',
     'tee:fanatics', 'tee:nike', 'best', 'scroll:jacksonville-jaguars',
-    'hats', 'playoffs', 'best', 'scroll:hats',
-    'b2b', 'best', 'scroll:jersey',
+    'returns', 'hats', 'playoffs', 'best', 'scroll:hats',
+    'receipt', 'b2b', 'best', 'scroll:jersey',
     'hero', 'board', 'best', 'scroll:hoodie',
-    'order', 'best', 'scroll:florida-gators',
+    'cashback', 'order', 'best', 'scroll:florida-gators',
     'hats', 'best', 'scroll:kids',
-    'playoffs', 'scroll:florida-state-seminoles',
-    'order', 'scroll:georgia-bulldogs',
+    'returns', 'playoffs', 'scroll:florida-state-seminoles',
+    'receipt', 'order', 'scroll:georgia-bulldogs',
   ],
-  seconds: { hero: 12, board: 18, tee: 10, hats: 12, playoffs: 12, b2b: 10, order: 11, best: 9 },
+  seconds: { hero: 12, board: 18, tee: 10, hats: 12, playoffs: 12, b2b: 10, order: 11, best: 9, returns: 13, cashback: 13, receipt: 18 },
 };

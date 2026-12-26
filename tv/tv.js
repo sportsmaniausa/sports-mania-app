@@ -66,7 +66,7 @@
 
   // ---------- arrival status, read from the note at the top of each product page ----------
   const DAYS = { MONDAY: 'Mon', TUESDAY: 'Tue', WEDNESDAY: 'Wed', THURSDAY: 'Thu', FRIDAY: 'Fri', SATURDAY: 'Sat', SUNDAY: 'Sun', OR: 'or', AND: 'and' };
-  const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const today = () => { const d = STILL && Q.get('day') ? new Date(Q.get('day') + 'T12:00:00') : new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
   function dated(month, day) {                        // the nearest such date, so 1/5 read in December is next year
     const n = today(); let d = new Date(n.getFullYear(), month, day);
     if (n - d > 180 * 864e5) d = new Date(n.getFullYear() + 1, month, day);
@@ -113,6 +113,13 @@
   const link = (path, tag) => `${C.shop}${path}?utm_source=tv&utm_medium=store&utm_content=${tag}`;
   function qr(url) { const q = qrcode(0, 'L'); q.addData(url); q.make(); return `<div class="qr">${q.createSvgTag({ cellSize: 1, margin: 0, scalable: true })}</div>`; }
   const find = (part) => champs.find((p) => p.handle.includes(part));
+
+  // Return policy dates.
+  const R = C.returns;
+  const day = (s) => new Date(s + 'T00:00:00');
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const daysTo = (d) => Math.round((d - today()) / 864e5);
+  const dayName = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
   // Jaguar spots, drawn once.
   const spots = (() => {
@@ -190,6 +197,37 @@
       return slide('order', `<div class="txt"><h1>${here ? 'Champs gear<br>is here' : 'Order now,<br>pick up here'}</h1>
         <p>${here ? 'Tees, hats and hoodies are on the floor. Scan to see every style and size.' : 'Popular sizes go first. Order online today and choose store pickup. Your gear is ready as soon as it arrives.'}</p>${when(s)}</div>
         ${qr(link('/collections/' + C.champs, 'order'))}<div class="cap big">Scan to shop</div>`);
+    },
+    // Return policy. Every date counts from the day of purchase, and the last day counts as a full day.
+    returns() {
+      if (!R) return null;
+      return slide('returns', `<header><h1>Return policy</h1><p>Store purchases.<br>Counted from the date of purchase.</p></header><div class="pair">
+        <div class="cash">${spots}<b>${R.cash}</b><h2>days for<br>cash back</h2><p>Buy today, get cash back through <strong>${dayName(plus(today(), R.cash))}</strong></p></div>
+        <div class="swap"><b>${R.exchange}</b><h2>days to<br>exchange</h2><p>Buy today, exchange through <strong>${dayName(plus(today(), R.exchange))}</strong></p></div></div>
+        <p class="fine">${esc(R.fine)}</p>`);
+    },
+    // Counts down to the last cash back day for one big shopping day. It disappears after that day.
+    cashback() {
+      const c = R?.countdowns.find((x) => today() >= day(x.bought) && today() <= plus(day(x.bought), R.cash));
+      if (!c) return null;
+      const from = day(c.bought), end = plus(from, R.cash), n = daysTo(end);
+      const tiles = Array.from({ length: R.cash + 1 }, (_, i) => {
+        const d = plus(from, i), last = i === R.cash, now = daysTo(d) === 0;
+        const note = now ? 'Today' : last ? 'Last day' : i === 0 ? 'Bought' : '';
+        return `<li class="${last ? 'last' : now ? 'now' : daysTo(d) < 0 ? 'gone' : ''}"><i>${d.toLocaleDateString('en-US', { weekday: 'short' })}</i><b>${d.getDate()}</b><span>${note}</span></li>`;
+      }).join('');
+      return slide('cashback', `${spots}<div class="txt"><div class="eyebrow">${esc(c.title)}</div><h1>Cash back ends<br><span class="gold">${dayName(end)}</span></h1></div>
+        <div class="count${n ? '' : ' today'}">${n ? `<b>${n}</b><span>${n === 1 ? 'day' : 'days'} left</span>` : '<b>Today</b><span>is the last day</span>'}</div>
+        <ul>${tiles}</ul><p class="fine">After that, exchange through ${dayName(plus(from, R.exchange))}. ${esc(R.fine)}</p>`);
+    },
+    // Every purchase day that can still get cash back.
+    receipt() {
+      if (!R) return null;
+      const rows = Array.from({ length: R.cash + 1 }, (_, i) => plus(today(), i - R.cash)).filter((d) => !R.closed.some((x) => +day(x) === +d));
+      return slide('receipt', `<header><h1>Check your receipt date</h1></header><table><tr><th>Bought</th><th>Last day for cash back</th><th>Countdown</th><th>Exchange through</th></tr>${rows.map((d) => {
+        const end = plus(d, R.cash), n = daysTo(end);
+        return `<tr class="${n === 0 ? 'last' : ''}"><td>${daysTo(d) === 0 ? 'Today' : dayName(d)}</td><td>${dayName(end)}</td><td><b>${n === 0 ? 'Last day is today' : n === 1 ? '1 day left' : n + ' days left'}</b></td><td>${dayName(plus(d, R.exchange))}</td></tr>`;
+      }).join('')}</table><p class="fine">${esc(R.fine)}</p>`);
     },
     best() {
       for (let i = 0; i < C.best.length; i++) {
