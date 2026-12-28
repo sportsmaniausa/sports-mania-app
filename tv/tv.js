@@ -74,7 +74,9 @@
   }
   // A date that has passed never turns into "in store now" by itself. Staff do that by removing the note.
   const ASK = { key: 'ask', label: 'Ask for yours at the counter' };
+  const NOW = { key: 'now', label: 'In store now' };
   function statusOf(p) {
+    if (C.inStore?.includes(p?.handle)) return NOW;
     const d = (p?.description || '').trim();
     let m = d.match(/^SOONEST ARRIVAL:\s*([^.]+)\./i);
     if (m) {
@@ -100,7 +102,7 @@
       m = d.match(/expected in ((?:early |mid |late )?(?:January|February|March|April|May|June|July|August|September|October|November|December))/i);
       return { key: 'preorder', label: m ? `Pre-order for ${m[1]}` : 'Pre-order' };
     }
-    return { key: 'now', label: 'In store now' };
+    return NOW;
   }
 
   // ---------- small pieces ----------
@@ -183,8 +185,9 @@
       const hat = find('playoffs-team-id');
       const list = ['playoffs-charcoal-heather-pullover', 'playoffs-charcoal-heather-t', 'nike-mens-2026-nfl-playoffs', 'nike-womens-2026-nfl-playoffs'].map(find).filter((p) => p?.availableForSale);
       if (!hat?.featuredImage || !list.length) return null;
-      return slide('group', `<header><h1>Playoff gear</h1>${when(statusOf(list[0]))}</header><div class="play"><div class="one"><img src="${img(hat, 1000)}" alt=""><h2>${esc(nameOf(hat)[0])}</h2><div class="price">${price(hat)}</div></div>
-        <ul>${list.map((p) => { const [n, sub] = nameOf(p); return `<li><div><h2>${esc(n)}</h2><p>${esc(sub)}</p></div><div class="price">${price(p)}</div></li>`; }).join('')}</ul></div>`);
+      const top = statusOf(list[0]);                  // anything with a different status says so on its own line
+      return slide('group', `<header><h1>Playoff gear</h1>${when(top)}</header><div class="play"><div class="one"><img src="${img(hat, 1000)}" alt=""><h2>${esc(nameOf(hat)[0])}</h2><div class="price">${price(hat)}</div></div>
+        <ul>${list.map((p) => { const [n, sub] = nameOf(p); const s = statusOf(p); return `<li><div><h2>${esc(n)}</h2><p>${esc(s.key === top.key ? sub : sub + '. ' + s.label)}</p></div><div class="price">${price(p)}</div></li>`; }).join('')}</ul></div>`);
     },
     b2b() {
       const list = champs.filter((p) => p.handle.startsWith('genjag') && p.availableForSale && p.featuredImage);

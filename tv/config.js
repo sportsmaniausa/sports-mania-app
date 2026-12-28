@@ -44,6 +44,14 @@ window.TV = {
     'jacksonville-dtwd-womens-back-to-back-division-champs-boxy-t-shirt': ["Women's Back to Back Boxy Tee", 'DTWD'],
   },
 
+  // In the store, even though the website page still opens with an old arrival or pre-order note.
+  // The TV says "In store now" for these. A product that sells out still drops off by itself.
+  inStore: [
+    'jacksonville-jaguars-nike-mens-2026-afc-south-division-champions-locker-room-sail-t-shirt',
+    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-black-mens-tee',
+    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-natural-mens-tee',
+  ],
+
   // Best sellers, two at a time. A product that sells out drops off by itself.
   best: [
     ['jacksonville-jaguars-new-era-9fifity-af-real-trim-brim-thrwbk-hat', 'Throwback Camo Brim Snapback', 'New Era 9FIFTY'],
