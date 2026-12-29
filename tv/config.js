@@ -29,6 +29,7 @@ window.TV = {
   names: {
     'jacksonville-jaguars-fanatics-mens-2026-afc-south-division-champions-black-t-shirt': ['AFC South Champions Tee', 'Fanatics, black'],
     'jacksonville-jaguars-nike-mens-2026-afc-south-division-champions-locker-room-sail-t-shirt': ['Champions Locker Room Tee', 'Nike, sail'],
+    'jacksonville-jaguars-nike-youth-2026-afc-south-division-champions-locker-room-natural-t-shirt': ['Youth Champions Locker Room Tee', 'Nike, natural'],
     'nfl-jacksonville-jaguars-new-era-black-2026-afc-south-division-champions-9seventy-a-frame-stretch-snap-hat': ['Champions 9SEVENTY Hat', 'New Era, black'],
     'nfl-jacksonville-jaguars-47-brand-2026-afc-south-division-champions-black-clean-up-adjustable-hat': ['Champions Clean Up Hat', "'47, black"],
     'nfl-jacksonville-jaguars-47-brand-2026-afc-south-division-champions-black-tavern-cuffed-pom-knit-hat': ['Champions Pom Knit', "'47, black"],
@@ -40,6 +41,8 @@ window.TV = {
     'jacksonville-jaguars-nike-womens-2026-nfl-playoffs-black-t-shirt': ["Women's Playoffs Tee", 'Nike, black'],
     'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-black-mens-tee': ['Back to Back DUUUVAL Tee', 'Generation Jaguar, black'],
     'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-natural-mens-tee': ['Back to Back DUUUVAL Tee', 'Generation Jaguar, natural'],
+    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-black-mens-hoodie': ['Back to Back DUUUVAL Hoodie', 'Generation Jaguar, black'],
+    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-teal-tie-dye-mens-hoodie': ['Back to Back DUUUVAL Hoodie', 'Generation Jaguar, teal tie dye'],
     'jacksonville-dtwd-back-to-back-division-champs-black-t-shirt': ['Back to Back Champs Tee', 'DTWD, black'],
     'jacksonville-dtwd-womens-back-to-back-division-champs-boxy-t-shirt': ["Women's Back to Back Boxy Tee", 'DTWD'],
   },
