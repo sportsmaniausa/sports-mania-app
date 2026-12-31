@@ -10,9 +10,8 @@ window.TV = {
 
   // Footer notices. Each one disappears after its last day.
   notices: [
-    { until: '2026-12-22', text: 'Open today and Wed 10 to 6. Christmas Eve 9 to 6:30. Closed Christmas Day.' },
-    { until: '2026-12-23', text: 'Open today 10 to 6. Christmas Eve 9 to 6:30. Closed Christmas Day.' },
-    { until: '2026-12-24', text: 'Open today 9 to 6:30. Closed Christmas Day.' },
+    { until: '2026-12-31', text: "Open New Year's Day 10 to 8." },
+    { until: '2027-01-01', text: 'Happy New Year! Open today 10 to 8.' },
   ],
 
   // Return policy slides. Days count from the date of purchase.
@@ -41,8 +40,8 @@ window.TV = {
     'jacksonville-jaguars-nike-womens-2026-nfl-playoffs-black-t-shirt': ["Women's Playoffs Tee", 'Nike, black'],
     'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-black-mens-tee': ['Back to Back DUUUVAL Tee', 'Generation Jaguar, black'],
     'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-natural-mens-tee': ['Back to Back DUUUVAL Tee', 'Generation Jaguar, natural'],
-    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-black-mens-hoodie': ['Back to Back DUUUVAL Hoodie', 'Generation Jaguar, black'],
-    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-teal-tie-dye-mens-hoodie': ['Back to Back DUUUVAL Hoodie', 'Generation Jaguar, teal tie dye'],
+    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-black-mens-hoodie': ['Back to Back DUUUVAL Hoodie', 'GenJag, black'],
+    'genjag-jacksonville-back-to-back-afc-south-division-champions-duuuval-teal-tie-dye-mens-hoodie': ['Back to Back DUUUVAL Hoodie', 'GenJag, teal tie dye'],
     'jacksonville-dtwd-back-to-back-division-champs-black-t-shirt': ['Back to Back Champs Tee', 'DTWD, black'],
     'jacksonville-dtwd-womens-back-to-back-division-champs-boxy-t-shirt': ["Women's Back to Back Boxy Tee", 'DTWD'],
   },
