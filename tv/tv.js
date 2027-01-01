@@ -99,6 +99,11 @@
       }
       m = d.match(/first delivery (\d{1,2})\/(\d{1,2})/i);
       if (m) return today() > dated(m[1] - 1, +m[2]) ? ASK : { key: 'preorder', label: `Pre-order for ${m[1]}/${m[2]}` };
+      m = d.match(/until around ([A-Z]+)\s+(\d{1,2})/i);
+      if (m) {
+        const due = dated(new Date(m[1] + ' 1, 2000').getMonth(), +m[2]);
+        return { key: 'preorder', label: today() <= due ? `Pre-order, around ${due.getMonth() + 1}/${due.getDate()}` : 'Pre-order' };
+      }
       m = d.match(/expected in ((?:early |mid |late )?(?:January|February|March|April|May|June|July|August|September|October|November|December))/i);
       return { key: 'preorder', label: m ? `Pre-order for ${m[1]}` : 'Pre-order' };
     }
@@ -155,13 +160,15 @@
       // A tee is pictured only while it can be bought. One tee alone moves to the middle.
       const tees = [['fanatics-mens-2026-afc-south', 'fanatics_black_tee', 750, 30, 1030], ['nike-mens-2026-afc-south', 'nike_sail_tee', 700, 130, 1400]].filter(([h]) => find(h)?.availableForSale);
       if (!tees.length) return null;
+      // Same for the hats. The New Era hat takes the first spot when the '47 champs hat sells out.
+      const hat = (h, file, css) => (find(h)?.availableForSale ? `<img src="img/${file}.png" style="${css}" alt="">` : '');
+      const hats = [hat('champions-black-clean-up', '47_cleanup_champs', 'height:262px;left:1045px;top:706px') || hat('new-era-black-2026', 'newera_9seventy', 'height:262px;left:1045px;top:706px'),
+        hat('tavern-cuffed', '47_tavern_knit', 'height:330px;left:1345px;top:640px'), hat('playoffs-team-id', '47_playoffs_teamid', 'height:270px;left:1575px;top:700px')];
       return slide('hero', `${spots}<div class="txt"><div class="eyebrow">Jacksonville Jaguars</div>
         <h1><span>AFC South</span><span class="gold">Champions</span></h1>${when(statusOf(find(tees[0][0])))}</div>
         <div class="scan">${qr(link('/collections/' + C.champs, 'hero'))}<span>Champs and playoff gear.<br>Scan to order yours now.</span></div>
         ${tees.map(([, file, h, top, left]) => `<img src="img/${file}.png" style="height:${h}px;left:${tees.length > 1 ? left : 1180}px;top:${tees.length > 1 ? top : 30}px" alt="">`).join('')}
-        <img src="img/47_cleanup_champs.png" style="height:262px;left:1045px;top:706px" alt="">
-        <img src="img/47_tavern_knit.png" style="height:330px;left:1345px;top:640px" alt="">
-        <img src="img/47_playoffs_teamid.png" style="height:270px;left:1575px;top:700px" alt="">`);
+        ${hats.join('')}`);
     },
     board() {
       const groups = new Map();

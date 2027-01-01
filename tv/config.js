@@ -10,7 +10,6 @@ window.TV = {
 
   // Footer notices. Each one disappears after its last day.
   notices: [
-    { until: '2026-12-31', text: "Open New Year's Day 10 to 8." },
     { until: '2027-01-01', text: 'Happy New Year! Open today 10 to 8.' },
   ],
 
@@ -19,7 +18,7 @@ window.TV = {
     cash: 7,
     exchange: 30,
     // Big shopping days that get their own countdown. Each one disappears after its last cash back day.
-    countdowns: [{ bought: '2026-12-24', title: 'Bought it Christmas Eve?' }],
+    countdowns: [{ bought: '2027-01-01', title: "Bought it New Year's Day?" }],
     closed: ['2026-12-25'],        // no receipts from these days
     fine: 'With receipt, unworn, tags on. Clearance, gift cards, pet apparel, custom items, and playoff gear bought on or after January 4 are final sale. Online orders: see the policy at SportsManiaUSA.com.',
   },
@@ -56,7 +55,7 @@ window.TV = {
 
   // Best sellers, two at a time. A product that sells out drops off by itself.
   best: [
-    ['jacksonville-jaguars-new-era-9fifity-af-real-trim-brim-thrwbk-hat', 'Throwback Camo Brim Snapback', 'New Era 9FIFTY'],
+    ['jacksonville-jaguars-new-era-9fifity-af-real-tree-brim-thrwbk-hat', 'Throwback Camo Brim Snapback', 'New Era 9FIFTY'],
     ['mens-nike-cam-little-teal-jacksonville-jaguars-prowler-throwback-game-jersey', 'Cam Little Throwback Jersey', 'Nike, teal'],
     ['jacksonville-jaguars-new-era-blackteal-stripe-cuff-pom-mens-beanie', 'Striped Pom Beanie', 'New Era, black and teal'],
     ['jacksonville-jaguars-prowler-striped-twine-performance-polo-mens-antigua-tealwhite', 'Prowler Striped Polo', 'Antigua, teal and white'],
